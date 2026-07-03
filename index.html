@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiscal Clarity — Bookkeeping, Accounting & Financial Reporting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B1F2A;
+    --ink-soft:#12303F;
+    --paper:#F7F5EF;
+    --paper-dim:#EDE9DD;
+    --emerald:#1F8A5F;
+    --emerald-bright:#2FB37C;
+    --gold:#E8A33D;
+    --coral:#E85D4C;
+    --line: rgba(11,31,42,0.14);
+    --line-dark: rgba(247,245,239,0.16);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .display{font-family:'Fraunces', serif;}
+  img,svg{display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  @media (max-width:700px){ .wrap{padding:0 20px;} }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,245,239,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1180px; margin:0 auto; padding:18px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:0.01em;}
+  .brand .mark{
+    width:30px; height:30px; border-radius:7px;
+    background:linear-gradient(135deg, var(--emerald), var(--emerald-bright));
+    display:flex; align-items:center; justify-content:center;
+    color:var(--paper); font-family:'Fraunces',serif; font-weight:700; font-size:16px;
+  }
+  .nav-links{display:flex; gap:30px; font-size:14.5px; font-weight:600;}
+  .nav-links a{opacity:0.75; transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    background:var(--ink); color:var(--paper); padding:9px 18px; border-radius:100px;
+    font-size:14px; font-weight:700; white-space:nowrap;
+  }
+  @media (max-width:800px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:var(--ink);
+    color:var(--paper);
+    padding:90px 0 70px;
+    overflow:hidden;
+  }
+  .ledger-grid{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--line-dark) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-dark) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 40%, transparent 90%);
+    opacity:0.5;
+    animation: driftGrid 40s linear infinite;
+  }
+  @keyframes driftGrid{ from{background-position:0 0;} to{background-position:420px 420px;} }
+
+  .hero-inner{position:relative; z-index:2; display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center;}
+  @media (max-width:960px){ .hero-inner{grid-template-columns:1fr;} }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--emerald-bright); border:1px solid rgba(47,179,124,0.4); background:rgba(47,179,124,0.08);
+    padding:6px 12px; border-radius:100px; margin-bottom:22px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--emerald-bright); box-shadow:0 0 0 3px rgba(47,179,124,0.25);}
+
+  .hero h1{
+    font-family:'Fraunces',serif; font-weight:600; font-size:clamp(2.3rem, 4.6vw, 3.6rem);
+    line-height:1.08; letter-spacing:-0.01em; max-width:15ch;
+  }
+  .hero h1 em{font-style:italic; font-weight:500; color:var(--emerald-bright);}
+  .hero p.lead{
+    margin-top:22px; font-size:17.5px; line-height:1.65; color:rgba(247,245,239,0.78); max-width:52ch;
+  }
+  .hero-actions{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; padding:14px 24px; border-radius:9px;
+    font-weight:700; font-size:15px; transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary{background:var(--emerald-bright); color:var(--ink);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(47,179,124,0.35);}
+  .btn-ghost{border:1px solid rgba(247,245,239,0.35); color:var(--paper);}
+  .btn-ghost:hover{background:rgba(247,245,239,0.08); transform:translateY(-2px);}
+
+  /* ledger card */
+  .ledger-card{
+    background:var(--ink-soft);
+    border:1px solid rgba(247,245,239,0.12);
+    border-radius:16px;
+    padding:26px 26px 10px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.55);
+  }
+  .ledger-card .lc-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.05em; text-transform:uppercase;
+    color:rgba(247,245,239,0.5); border-bottom:1px dashed rgba(247,245,239,0.2); padding-bottom:14px; margin-bottom:6px;
+  }
+  .lc-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 0; border-bottom:1px solid rgba(247,245,239,0.08);
+  }
+  .lc-row:last-child{border-bottom:none;}
+  .lc-label{font-size:13.5px; color:rgba(247,245,239,0.7);}
+  .lc-value{
+    font-family:'Fraunces',serif; font-weight:600; font-size:1.7rem; color:var(--paper);
+    display:flex; align-items:baseline; gap:3px;
+  }
+  .lc-value .unit{font-family:'IBM Plex Mono',monospace; font-size:0.9rem; color:var(--emerald-bright);}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:100px 0;}
+  .section-tag{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--emerald); font-weight:600; margin-bottom:14px; display:flex; align-items:center; gap:10px;
+  }
+  .section-tag::before{content:''; width:22px; height:2px; background:var(--gold); display:inline-block;}
+  .section h2{
+    font-family:'Fraunces',serif; font-weight:600; font-size:clamp(1.9rem,3.4vw,2.7rem); letter-spacing:-0.01em; max-width:18ch;
+  }
+  .section .sub{margin-top:16px; font-size:16.5px; line-height:1.65; color:rgba(11,31,42,0.68); max-width:56ch;}
+
+  /* ---------- SERVICES (LEDGER STYLE) ---------- */
+  .services{background:var(--ink); color:var(--paper);}
+  .services .section-tag{color:var(--gold);}
+  .services .section-tag::before{background:var(--emerald-bright);}
+  .services .sub{color:rgba(247,245,239,0.65);}
+  .ledger-table{margin-top:56px; border-top:1px solid rgba(247,245,239,0.18);}
+  .service-row{
+    display:grid; grid-template-columns:70px 1fr; gap:26px;
+    padding:30px 0; border-bottom:1px solid rgba(247,245,239,0.12);
+    transition:background .2s ease;
+  }
+  .service-row:hover{background:rgba(247,245,239,0.03);}
+  .service-row .num{
+    font-family:'IBM Plex Mono',monospace; font-size:14px; color:var(--emerald-bright); padding-top:4px;
+  }
+  .service-row h3{
+    font-family:'Fraunces',serif; font-weight:600; font-size:1.3rem; margin-bottom:8px;
+  }
+  .service-row p{font-size:15px; line-height:1.6; color:rgba(247,245,239,0.62); max-width:62ch;}
+  .service-row .tag-chip{
+    display:inline-block; margin-top:12px; font-family:'IBM Plex Mono',monospace; font-size:11px;
+    letter-spacing:0.04em; text-transform:uppercase; color:var(--ink); background:var(--gold);
+    padding:3px 9px; border-radius:4px; opacity:0; transform:translateY(4px);
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .service-row:hover .tag-chip{opacity:1; transform:translateY(0);}
+
+  /* ---------- ABOUT ---------- */
+  .about-inner{display:grid; grid-template-columns:0.85fr 1.15fr; gap:64px; align-items:flex-start; margin-top:56px;}
+  @media (max-width:860px){ .about-inner{grid-template-columns:1fr;} }
+  .avatar-block{position:relative;}
+  .avatar-circle{
+    width:150px; height:150px; border-radius:50%;
+    background:linear-gradient(135deg, var(--emerald) 0%, var(--gold) 100%);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:600; font-size:2.6rem; color:var(--ink);
+    box-shadow:0 20px 40px -14px rgba(31,138,95,0.45);
+  }
+  .about-name{margin-top:22px; font-family:'Fraunces',serif; font-weight:600; font-size:1.4rem;}
+  .about-role{margin-top:4px; font-size:14.5px; color:rgba(11,31,42,0.6);}
+  .about-years{
+    margin-top:14px; display:inline-flex; align-items:center; gap:7px;
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--emerald);
+    border:1px solid rgba(31,138,95,0.3); background:rgba(31,138,95,0.07); padding:5px 11px; border-radius:100px;
+  }
+  .about-text p{font-size:16.5px; line-height:1.75; color:rgba(11,31,42,0.78); margin-bottom:18px;}
+  .chip-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px;}
+  .chip{
+    font-size:13.5px; font-weight:600; padding:8px 15px; border-radius:100px;
+    background:var(--paper-dim); border:1px solid var(--line);
+  }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .how{background:var(--paper-dim);}
+  .steps{
+    margin-top:60px; display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative;
+  }
+  @media (max-width:860px){ .steps{grid-template-columns:1fr; gap:34px;} }
+  .step{position:relative; padding:0 22px 0 0;}
+  .step:first-child{padding-left:0;}
+  .step-num{
+    font-family:'Fraunces',serif; font-weight:600; font-size:2.6rem; color:var(--emerald);
+    line-height:1;
+  }
+  .step h4{margin-top:16px; font-size:1.05rem; font-weight:700;}
+  .step p{margin-top:10px; font-size:14.5px; line-height:1.6; color:rgba(11,31,42,0.65);}
+  .step-connector{
+    position:absolute; top:22px; left:100%; width:22px; height:2px;
+    background:repeating-linear-gradient(90deg, var(--gold) 0 6px, transparent 6px 10px);
+  }
+  @media (max-width:860px){ .step-connector{display:none;} }
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:var(--ink); color:var(--paper); position:relative; overflow:hidden;
+  }
+  .contact::before{
+    content:''; position:absolute; width:600px; height:600px; border-radius:50%;
+    background:radial-gradient(circle, rgba(47,179,124,0.22), transparent 70%);
+    top:-260px; right:-160px;
+  }
+  .contact::after{
+    content:''; position:absolute; width:460px; height:460px; border-radius:50%;
+    background:radial-gradient(circle, rgba(232,163,61,0.16), transparent 70%);
+    bottom:-220px; left:-140px;
+  }
+  .contact-inner{position:relative; z-index:2; text-align:center; max-width:640px; margin:0 auto;}
+  .contact h2{font-family:'Fraunces',serif; font-weight:600; font-size:clamp(2rem,4vw,2.8rem);}
+  .contact p.sub{margin-top:16px; font-size:16.5px; color:rgba(247,245,239,0.68);}
+  .contact-cards{
+    margin-top:48px; display:grid; grid-template-columns:1fr 1fr; gap:18px; text-align:left;
+  }
+  @media (max-width:600px){ .contact-cards{grid-template-columns:1fr;} }
+  .c-card{
+    background:var(--ink-soft); border:1px solid rgba(247,245,239,0.12); border-radius:14px;
+    padding:22px; display:flex; align-items:center; gap:16px; transition:transform .2s ease, border-color .2s ease;
+  }
+  .c-card:hover{transform:translateY(-3px); border-color:rgba(47,179,124,0.4);}
+  .c-icon{
+    width:44px; height:44px; border-radius:10px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-size:20px;
+    background:linear-gradient(135deg, var(--emerald), var(--emerald-bright));
+  }
+  .c-label{font-family:'IBM Plex Mono',monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em; color:rgba(247,245,239,0.5);}
+  .c-value{font-weight:700; font-size:15px; margin-top:3px;}
+
+  footer{
+    background:var(--ink); color:rgba(247,245,239,0.5); text-align:center;
+    padding:28px 20px; font-size:13.5px; border-top:1px solid rgba(247,245,239,0.1);
+  }
+  footer strong{color:rgba(247,245,239,0.75);}
+
+  ::selection{background:var(--gold); color:var(--ink);}
+
+  @media (prefers-reduced-motion: reduce){
+    .ledger-grid{animation:none;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="mark">FC</span> Fiscal Clarity</div>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#how">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="https://wa.me/923232939972" target="_blank" rel="noopener">Message on WhatsApp</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="ledger-grid"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Bookkeeping · Accounting · Financial Reporting</span>
+      <h1>Numbers you can read. <em>Decisions you can trust.</em></h1>
+      <p class="lead">I help business owners turn raw transactions into clear, accurate financial statements — Profit &amp; Loss accounts, Balance Sheets, Notes to the Accounts, and Fund Flow Statements — built the way an auditor would expect to see them.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://wa.me/923232939972" target="_blank" rel="noopener">Message on WhatsApp →</a>
+        <a class="btn btn-ghost" href="#services">View services</a>
+      </div>
+    </div>
+    <div class="ledger-card">
+      <div class="lc-head"><span>Engagement summary</span><span>FY snapshot</span></div>
+      <div class="lc-row">
+        <span class="lc-label">Years in bookkeeping &amp; accounting</span>
+        <span class="lc-value">21<span class="unit">+</span></span>
+      </div>
+      <div class="lc-row">
+        <span class="lc-label">Core financial statements delivered</span>
+        <span class="lc-value">4</span>
+      </div>
+      <div class="lc-row">
+        <span class="lc-label">Reconciled, audit-ready records</span>
+        <span class="lc-value">100<span class="unit">%</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-tag">Statement of services</div>
+    <h2>A complete set of financial deliverables, prepared correctly the first time.</h2>
+    <p class="sub">Each engagement is built around the same standard your accountant or investor would expect — clean, reconciled, and explained. <span class="mono" style="opacity:0.6">For period ending — current</span></p>
+
+    <div class="ledger-table">
+      <div class="service-row">
+        <div class="num">01</div>
+        <div>
+          <h3>Bookkeeping &amp; ledger maintenance</h3>
+          <p>Day-to-day recording of transactions, bank and card reconciliations, accounts payable and receivable tracking — kept current month over month.</p>
+          <span class="tag-chip">Ongoing</span>
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="num">02</div>
+        <div>
+          <h3>Profit &amp; Loss account</h3>
+          <p>A clear income statement showing revenue, cost of sales, operating expenses, and net profit for any period you need — monthly, quarterly, or annual.</p>
+          <span class="tag-chip">Core statement</span>
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="num">03</div>
+        <div>
+          <h3>Balance sheet</h3>
+          <p>A snapshot of assets, liabilities, and equity, fully reconciled to your ledger so every figure ties back to source documents.</p>
+          <span class="tag-chip">Core statement</span>
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="num">04</div>
+        <div>
+          <h3>Notes to the accounts</h3>
+          <p>The supporting disclosures and breakdowns behind your statements — accounting policies, schedules, and explanations that make the numbers defensible.</p>
+          <span class="tag-chip">Disclosure</span>
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="num">05</div>
+        <div>
+          <h3>Fund flow statement</h3>
+          <p>A clear view of how funds moved through the business between two periods — sources and applications of working capital, laid out for decision-makers.</p>
+          <span class="tag-chip">Core statement</span>
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="num">06</div>
+        <div>
+          <h3>Bank reconciliation statement</h3>
+          <p>A line-by-line match of your cash book against bank statements, identifying outstanding cheques, deposits in transit, and unrecorded charges so your cash balance is always accurate.</p>
+          <span class="tag-chip">Reconciliation</span>
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="num">07</div>
+        <div>
+          <h3>Change in working capital</h3>
+          <p>A period-over-period breakdown of movements in current assets and current liabilities, showing how shifts in receivables, payables, and inventory affect cash available to the business.</p>
+          <span class="tag-chip">Analysis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-tag">About</div>
+    <h2>Two decades of getting the numbers right.</h2>
+
+    <div class="about-inner">
+      <div class="avatar-block">
+        <div class="avatar-circle">MH</div>
+        <div class="about-name">Muhammad Hanif</div>
+        <div class="about-role">Bookkeeping &amp; Financial Reporting Consultant</div>
+        <div class="about-years">21+ years experience</div>
+      </div>
+      <div class="about-text">
+        <p>I'm Muhammad Hanif, an independent bookkeeping and accounting consultant with over twenty-one years of hands-on experience preparing financial records and statements for businesses of varying sizes.</p>
+        <p>My work focuses on accuracy and clarity: every ledger entry reconciled, every statement traceable back to source documents, and every report written so that a business owner — not just an accountant — can actually understand what it's telling them.</p>
+        <p>Clients come to me when they need their books cleaned up, their monthly close handled reliably, or a full set of financial statements prepared for lenders, investors, or internal decision-making.</p>
+        <div class="chip-row">
+          <span class="chip">Bookkeeping</span>
+          <span class="chip">Financial statements</span>
+          <span class="chip">Reconciliations</span>
+          <span class="chip">Reporting for lenders &amp; investors</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section how" id="how">
+  <div class="wrap">
+    <div class="section-tag">How it works</div>
+    <h2>A straightforward four-step engagement.</h2>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Share your records</h4>
+        <p>Send bank statements, invoices, or existing books — in whatever format you currently have them.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Books get reconciled</h4>
+        <p>Every transaction is categorized and matched against statements until the ledger balances.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Statements are prepared</h4>
+        <p>P&amp;L, balance sheet, notes, and fund flow statement are drafted to your reporting period.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Review &amp; handover</h4>
+        <p>We walk through the numbers together, and you receive the final reports in your preferred format.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-inner">
+    <div class="section-tag" style="justify-content:center; color:var(--gold);">Get in touch</div>
+    <h2>Ready to get your books in order?</h2>
+    <p class="sub">Reach out directly — most projects start with a quick conversation about what you need.</p>
+
+    <div class="contact-cards">
+      <a class="c-card" href="https://wa.me/923232939972" target="_blank" rel="noopener">
+        <div class="c-icon">📱</div>
+        <div>
+          <div class="c-label">WhatsApp</div>
+          <div class="c-value">+92 323 2939972</div>
+        </div>
+      </a>
+      <a class="c-card" href="mailto:finah2007@gmail.com">
+        <div class="c-icon">✉️</div>
+        <div>
+          <div class="c-label">Email</div>
+          <div class="c-value">finah2007@gmail.com</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Fiscal Clarity</strong> — Muhammad Hanif · Bookkeeping, Accounting &amp; Financial Reporting
+</footer>
+
+</body>
+</html>
